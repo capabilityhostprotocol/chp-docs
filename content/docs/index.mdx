@@ -1,0 +1,41 @@
+---
+title: What is CHP?
+description: An open protocol that makes every capability a person, agent, product, or system exposes governable and tamper-evidently provable.
+---
+
+The **Capability Host Protocol (CHP)** is an open protocol for making the actions
+that agents, tools, and systems take **visible, replayable, and ready for
+governance** — at the moment they happen.
+
+When something runs through CHP, the boundary it crosses produces structured,
+tamper-evident **evidence**: what was attempted, what happened, whether it was
+allowed, and how to replay it later. A human approval, an agent's tool call, and
+a product's API call become the **same kind of governed, provable event**.
+
+## The five-minute mental model
+
+CHP turns *what can be done* into something that can be:
+
+| Step | Meaning |
+| --- | --- |
+| **Declared** | A capability has a stable id, version, and described behavior. |
+| **Invoked** | A caller crosses the boundary with a correlation context and payload. |
+| **Evidenced** | Every attempt emits an event: started, completed, failed, **denied**, or skipped. |
+| **Correlated** | One correlation id ties the whole session together, across hosts. |
+| **Replayed** | Ask for the ordered evidence of any correlation id — locally, no backend. |
+
+## Where to start
+
+- **[Govern your agents](/docs/quickstart-agents)** — the boundary that is real
+  today. One command captures every tool call as replayable evidence.
+- **[Core concepts](/docs/concepts)** — capability, host, invocation, evidence,
+  correlation, denial, conformance.
+- **[The spec and schemas](/docs/reference/spec)** — the normative contract and
+  wire format.
+
+## What CHP is not
+
+CHP is deliberately narrow. It is **not** a model provider, an agent framework, a
+workflow engine, or a policy vendor — and it does not replace MCP, OpenTelemetry,
+or your application's authorization. It standardizes one boundary: how
+capabilities are declared, called, governed, and proven.
