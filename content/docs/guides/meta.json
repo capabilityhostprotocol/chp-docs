@@ -1,6 +1,10 @@
 {
   "title": "Guides",
   "pages": [
-    "adapter-authoring"
+    "python-host",
+    "adopt",
+    "adapter-authoring",
+    "deployment",
+    "mesh"
   ]
 }

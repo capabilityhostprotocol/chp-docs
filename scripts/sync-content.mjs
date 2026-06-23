@@ -195,19 +195,28 @@ const GUIDES = resolve(SCRIPT_DIR, '../content/docs/guides');
 const COMPARE = resolve(SCRIPT_DIR, '../content/docs/compare');
 
 try {
-  syncGuide(
-    'docs/adapter-authoring.md',
-    GUIDES,
-    'adapter-authoring',
-    'Build a CHP capability adapter that any host auto-discovers.',
-  );
+  const items = [
+    ['docs/quickstart.md', 'python-host', 'Run a local CHP host in Python: register, invoke, replay.'],
+    ['docs/adopter-quickstart.md', 'adopt', 'Adopt CHP in about ten minutes — including the Claude Code path.'],
+    ['docs/adapter-authoring.md', 'adapter-authoring', 'Build a CHP capability adapter that any host auto-discovers.'],
+    ['docs/synology-onboarding.md', 'deployment', 'Deploy a CHP host on a Synology NAS or edge box.'],
+    ['docs/agentic-mesh.md', 'mesh', 'Stitch hosts into one correlated trace across an edge mesh.'],
+  ];
+  const pages = [];
+  for (const [src, name, desc] of items) {
+    try {
+      syncGuide(src, GUIDES, name, desc);
+      pages.push(name);
+    } catch (e) {
+      log(`skip guide ${name}: ${e.message}`);
+    }
+  }
   writeFileSync(
     join(GUIDES, 'meta.json'),
-    JSON.stringify({ title: 'Guides', pages: ['adapter-authoring'] }, null, 2) +
-      '\n',
+    JSON.stringify({ title: 'Guides', pages }, null, 2) + '\n',
   );
   generated++;
-  log('wrote guides/adapter-authoring.md');
+  log(`wrote guides/ (${pages.length} pages)`);
 } catch (e) {
   log(`skip guides: ${e.message}`);
 }
@@ -237,11 +246,42 @@ try {
   log(`skip compare: ${e.message}`);
 }
 
+// 3.7) Reference docs + roadmap (synced narrative) ----------------------
+for (const [src, name, desc] of [
+  ['docs/wire-protocol.md', 'wire-protocol', 'The CHP wire format and message framing.'],
+  ['docs/transports/README.md', 'transports', 'Transport bindings for CHP (local and HTTP).'],
+  ['docs/security/threat-model-v0.1.md', 'security', 'The v0.1 threat model and security posture.'],
+]) {
+  try {
+    syncGuide(src, OUT, name, desc);
+    generated++;
+    log(`wrote reference/${name}.md`);
+  } catch (e) {
+    log(`skip reference ${name}: ${e.message}`);
+  }
+}
+
+try {
+  syncGuide(
+    'docs/roadmap.md',
+    resolve(SCRIPT_DIR, '../content/docs'),
+    'roadmap',
+    'Where CHP is going.',
+  );
+  generated++;
+  log('wrote roadmap.md');
+} catch (e) {
+  log(`skip roadmap: ${e.message}`);
+}
+
 // 4) Reference section nav ----------------------------------------------
 writeFileSync(
   join(OUT, 'meta.json'),
   JSON.stringify(
-    { title: 'Reference', pages: ['spec', 'schemas', 'adapters'] },
+    {
+      title: 'Reference',
+      pages: ['spec', 'schemas', 'wire-protocol', 'transports', 'adapters', 'security'],
+    },
     null,
     2,
   ) + '\n',

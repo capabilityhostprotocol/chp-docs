@@ -3,6 +3,9 @@
   "pages": [
     "spec",
     "schemas",
-    "adapters"
+    "wire-protocol",
+    "transports",
+    "adapters",
+    "security"
   ]
 }
