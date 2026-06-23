@@ -3,6 +3,8 @@
   "pages": [
     "spec",
     "schemas",
+    "python-sdk",
+    "cli",
     "wire-protocol",
     "transports",
     "adapters",

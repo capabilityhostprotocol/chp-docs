@@ -280,7 +280,7 @@ writeFileSync(
   JSON.stringify(
     {
       title: 'Reference',
-      pages: ['spec', 'schemas', 'wire-protocol', 'transports', 'adapters', 'security'],
+      pages: ['spec', 'schemas', 'python-sdk', 'cli', 'wire-protocol', 'transports', 'adapters', 'security'],
     },
     null,
     2,
