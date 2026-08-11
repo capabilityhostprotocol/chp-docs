@@ -3,14 +3,17 @@ title: What is CHP?
 description: An open protocol that makes every capability a person, agent, product, or system exposes governable and tamper-evidently provable.
 ---
 
-The **Capability Host Protocol (CHP)** is an open protocol for making the actions
-that agents, tools, and systems take **visible, replayable, and ready for
-governance** — at the moment they happen.
+The **Capability Host Protocol (CHP)** is the open protocol for making the actions
+that agents, tools, and systems take **governed, provable, and replayable** — on
+one signed record, at the moment they happen.
 
 When something runs through CHP, the boundary it crosses produces structured,
-tamper-evident **evidence**: what was attempted, what happened, whether it was
-allowed, and how to replay it later. A human approval, an agent's tool call, and
-a product's API call become the **same kind of governed, provable event**.
+tamper-evident **evidence** on a single plane: what was attempted, what happened,
+**and what governed it** — the policy, risk tier, safety check, human approval,
+and any denial — all signed together. A human approval, an agent's tool call, and
+a product's API call become the **same kind of governed, provable event**. That
+one governed, signed plane is the difference: observability tools split execution
+across separate unsigned signals and carry no governance; CHP unifies and proves both.
 
 ## The five-minute mental model
 
@@ -20,6 +23,7 @@ CHP turns *what can be done* into something that can be:
 | --- | --- |
 | **Declared** | A capability has a stable id, version, and described behavior. |
 | **Invoked** | A caller crosses the boundary with a correlation context and payload. |
+| **Governed** | Before it runs, a fixed pipeline — policy, invariants, authority, autonomy, safety — can allow, condition, or **deny** the invocation. |
 | **Evidenced** | Every attempt emits an event: started, completed, failed, **denied**, or skipped. |
 | **Correlated** | One correlation id ties the whole session together, across hosts. |
 | **Replayed** | Ask for the ordered evidence of any correlation id — locally, no backend. |

@@ -6,7 +6,7 @@ description: "Where CHP sits among adjacent tools."
 > Synced from `chp-core/docs/comparisons/landscape.md`.
 
 
-CHP is a capability execution evidence layer. It does not replace tool-calling APIs, agent frameworks, workflow engines, observability systems, API gateways, or event streams.
+CHP is a governed capability execution layer — capabilities are declared, invocations are governed at the boundary, and every outcome becomes tamper-evident evidence. It does not replace tool-calling APIs, agent frameworks, workflow engines, observability systems, API gateways, or event streams.
 
 | System | Primary Unit | Solves | Missing vs CHP | Integration Path |
 |---|---|---|---|---|

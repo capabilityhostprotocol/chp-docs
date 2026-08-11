@@ -122,7 +122,7 @@ The repository now includes a dependency-light experimental prototype in `exampl
 
 At launch:
 
-- Position CHP as the execution evidence layer for MCP and non-MCP tools.
+- Position CHP as the governed execution + evidence layer for MCP and non-MCP tools.
 - Ship the MCP bridge as an experimental prototype or separate package, not as part of the core spec.
 - Do not claim MCP equivalence or replacement.
 - Demonstrate one MCP-style tool wrapped by CHP evidence.
