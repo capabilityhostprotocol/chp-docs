@@ -10,10 +10,11 @@ every tool call — no application code changes.
 
 ```bash
 pip install chp-core
-chp hooks install
+chp hooks install                     # Claude Code
+chp hooks install --all-harnesses     # ...or Claude Code + Codex + Gemini CLI
 ```
 
-That registers hooks for Claude Code (and Codex / Gemini CLI). From then on, every
+From then on, every
 tool call — Bash, Read, Edit, Write, WebFetch — is intercepted and written to a
 local, append-only evidence store at `~/.chp/evidence.sqlite`.
 
