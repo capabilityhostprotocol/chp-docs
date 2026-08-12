@@ -17,6 +17,18 @@ That registers hooks for Claude Code (and Codex / Gemini CLI). From then on, eve
 tool call — Bash, Read, Edit, Write, WebFetch — is intercepted and written to a
 local, append-only evidence store at `~/.chp/evidence.sqlite`.
 
+`chp-core` has zero runtime dependencies. Two extras matter once you go past
+inspection:
+
+```bash
+pip install 'chp-core[schema]'    # enforce capabilities' declared input_schema
+pip install 'chp-core[signing]'   # ed25519 — signed hosts, bundles, mandates
+```
+
+Without `[schema]`, a declared `input_schema` is **not** enforced — the host warns at
+registration and `chp host verify` reports it rather than letting the gap pass
+silently.
+
 ## Inspect a session
 
 ```bash

@@ -6,7 +6,11 @@ description: "The normative CHP specification, synced verbatim from chp-core."
 > Synced from `chp-core/spec/chp-v0.1.md`. The repository copy is authoritative.
 
 
-Status: draft for open-source launch
+Status: **stable** (v0.1, released 2026-07-06). Changes via [proposals/](proposals/) — see [CHANGELOG.md](CHANGELOG.md).
+
+Key words MUST, MUST NOT, SHOULD, MAY are to be interpreted as described in
+RFC 2119. See [README.md](README.md) for the full specification index and
+reading order.
 
 CHP v0.1 defines the smallest interoperable surface for governed execution at a capability boundary. It is language-agnostic, transport-agnostic, local-first, embeddable, and useful with one host.
 
@@ -73,6 +77,14 @@ Recommended fields:
 - `owner`, `tags`, `metadata`
 
 The stable capability URI is `id:version`.
+
+**Version semantics** *(clarification, additive)*: `version` is a
+[semver](https://semver.org) string. Two versions with the same **major**
+component are compatible — a caller written against `1.2.0` MAY be served by
+any `1.x.y`; a major bump signals an incompatible input/output contract.
+Resolution of an unversioned invoke is defined by the invocation pipeline
+(gate 2: it resolves only when exactly one version is registered). Registry
+version specs (e.g. `>=1.0.0`) are interpreted under these semantics.
 
 Schema: `schemas/capability-descriptor.schema.json`
 
@@ -156,6 +168,11 @@ Hosts MUST:
 - return correlation context in every invocation result
 - support replay by correlation ID
 
+`CorrelationContext` MAY carry an optional `environment` (`dev` | `test` | `pilot` | `prod`) — the
+deployment tier the invocation ran in. When present it is recorded in evidence, so a record is
+provably attributed to its environment; when absent a reader defaults it to its own environment.
+Optional and additive: pre-existing correlations without the field remain valid.
+
 Hosts MUST NOT silently overwrite a caller-provided correlation ID.
 
 Schema: `schemas/correlation-context.schema.json`
@@ -221,7 +238,7 @@ A replay result contains:
 - `event_count`
 - `replayed_at`
 
-Replay ordering is by local evidence sequence. v0.1 does not define cross-host total ordering.
+Replay ordering is by local evidence sequence. Cross-host ordering is defined by `chp-causal-order-v1` ([chp-v0.2.md](chp-v0.2.md) §7).
 
 Schemas:
 
@@ -252,13 +269,12 @@ CHP v0.1 does not define:
 - a required network transport
 - a workflow language
 - an agent framework
-- a complete policy engine
-- enterprise RBAC
+- a standalone entitlement / enterprise-RBAC product — CHP *governs* at the boundary (policy, risk tier, invariants, safety, human approval, autonomy budgets) and records each decision as first-class signed evidence; it is not a separate policy-management product
 - hosted retention
-- cryptographic proof of evidence integrity
-- a replacement for MCP, OpenTelemetry, Temporal, Kafka, or API gateways
 
-These systems can integrate with CHP, but CHP v0.1 stays focused on the capability execution boundary.
+Note: cryptographic proof of evidence integrity is **not** a non-goal — it is delivered by the v0.2 `signed` assurance tier (hash chain + ed25519). It was out of scope for the v0.1 baseline only.
+
+CHP is complementary to MCP, OpenTelemetry, Temporal, Kafka, and API gateways and interoperates with them (e.g. exporting evidence as signed OpenTelemetry spans) — but it is not a re-skin of any of them: it is the one *governed, signed* plane, where those carry either tools without evidence, or execution telemetry without governance or integrity. CHP v0.1 stays focused on the capability execution boundary.
 
 ## 13. Versioning Strategy
 

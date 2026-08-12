@@ -3,7 +3,7 @@ title: "Adapter registry"
 description: "The catalog of CHP capability adapters, synced from chp-core/registry."
 ---
 
-> 68 adapters, synced from `chp-core/registry/adapters.json`.
+> 86 adapters, synced from `chp-core/registry/adapters.json`.
 
 | Adapter | Group | Category | Status | Description |
 | --- | --- | --- | --- | --- |
@@ -75,3 +75,21 @@ description: "The catalog of CHP capability adapters, synced from chp-core/regis
 | `chp-adapter-auth` | official | platform | experimental | Machine-to-machine OAuth2 client credentials and JWT validation |
 | `chp-adapter-host` | official | infra | certified | Report and update the CHP host runtime on a node (governed self-update) |
 | `chp-adapter-mlx` | official | ai | experimental | Apple Silicon native text generation via a local mlx_lm server |
+| `chp-adapter-devloop` | official | platform | experimental | bounded recursive self-improvement (propose + gate new capabilities) |
+| `chp-adapter-flywheel` | official | platform | experimental | the recursive flywheel's decision steps (curate + promotion gate + evaluate_and_gate) |
+| `chp-adapter-matrix` | official | messaging | experimental | Matrix messaging + human-in-the-loop approvals as governed CHP capabilities (composes through chp.adapters.http) |
+| `chp-adapter-capscan` | official | platform | experimental | Codebase capability scanner — surfaces candidate adapters & capabilities (powers onboarding) |
+| `chp-adapter-stewards` | official | platform | experimental | Run the offline steward fleet (emission/conformance/doc/onboarding/demand) on-demand |
+| `chp-adapter-anchore` | official | cloud | experimental | CHP adapter — anchore.io API as governed capabilities (openapi-backed, generated) |
+| `chp-adapter-telemetry` | official | platform | experimental | emit agent/LLM runs as standard OpenTelemetry GenAI spans |
+| `chp-adapter-wiremock` | official | code | experimental | CHP adapter — WireMock admin API as governed capabilities (openapi-backed; test the factory) |
+| `chp-adapter-approval` | official | platform | experimental | effect pre-authorization (single-use, action-bound approval grants) |
+| `chp-adapter-browser` | official | platform | experimental | governed headless-browser navigation with a network-enforced domain allowlist |
+| `chp-adapter-colibri` | official | platform | experimental | sovereign frontier (MoE) text generation via a local colibri server (github.com/JustVugg/colibri) |
+| `chp-adapter-eval` | official | platform | experimental | on-mesh model eval with signed, portable scorecards |
+| `chp-adapter-graphify` | official | platform | experimental | sovereign code/artifact knowledge graph via graphify (BYO mesh backend) |
+| `chp-adapter-llmfit` | official | platform | experimental | hardware-aware LLM model fit, ranking, and discovery (wraps the llmfit CLI) |
+| `chp-adapter-notes` | official | platform | experimental | personal notes over a markdown/Obsidian vault |
+| `chp-adapter-sandbox` | official | platform | experimental | rootless isolation-boundary command execution (evidence-recorded) |
+| `chp-adapter-service` | official | platform | experimental | host and lifecycle-manage long-running services on the mesh |
+| `chp-adapter-websearch` | official | platform | experimental | bounded sovereign web search via a self-hosted SearxNG |

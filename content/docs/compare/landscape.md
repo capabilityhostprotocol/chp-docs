@@ -6,7 +6,7 @@ description: "Where CHP sits among adjacent tools."
 > Synced from `chp-core/docs/comparisons/landscape.md`.
 
 
-CHP is a governed capability execution layer — capabilities are declared, invocations are governed at the boundary, and every outcome becomes tamper-evident evidence. It does not replace tool-calling APIs, agent frameworks, workflow engines, observability systems, API gateways, or event streams.
+CHP is a capability execution evidence layer. It does not replace tool-calling APIs, agent frameworks, workflow engines, observability systems, API gateways, or event streams.
 
 | System | Primary Unit | Solves | Missing vs CHP | Integration Path |
 |---|---|---|---|---|
@@ -16,7 +16,8 @@ CHP is a governed capability execution layer — capabilities are declared, invo
 | LangChain tools | Callable tool with schema and runtime context | Agent tool abstraction, state access, memory, middleware, streaming. | Protocol-level evidence requirements and conformance. | Register LangChain tools as CHP capabilities or emit CHP evidence from middleware/tool runtime. |
 | LlamaIndex tools | Tool or ToolSpec | Agent-facing API-like tools with name, description, function schema. | Evidence semantics, denial, replay, assurance. | Wrap LlamaIndex `Tool` calls through a CHP host. |
 | Temporal | Workflow execution and activity | Durable workflow orchestration, replay, retries, long-running execution. | Tool/agent capability boundary protocol and open evidence schema for arbitrary hosts. | Treat Temporal activities or workflow steps as capabilities; emit CHP evidence at activity boundaries. |
-| OpenTelemetry | Trace/span/log/metric | Observability signals and distributed tracing. | Capability identity, invocation envelopes, denial semantics, replayable execution evidence. | Map CHP correlation to trace IDs and emit OTel spans/events from CHP evidence. |
+| OpenTelemetry | Trace/span/log/metric | Observability signals and distributed tracing — execution split across separate, optional, unsigned signals. | Governance on the same record (denial, risk tier, safety, approval), one signed plane, and integrity — OTel is unsigned and ungoverned. | Export CHP evidence as signed, denial-aware OTel spans (a bridge; CHP keeps its governed plane as source of truth). |
+| W3C PROV / OpenLineage | Entity / Activity / Agent | Provenance and lineage — a passive, after-the-fact description of what was used and produced. | Active emission at the boundary, governance/denial semantics, and cryptographic integrity — PROV/OpenLineage lineage is unsigned and history-only. | Express CHP evidence as PROV/OpenLineage; CHP adds the signing + governance those lack (signed, governed provenance). |
 | API gateways | Route/service/API request | Traffic management, auth, rate limiting, API publishing, monitoring. | Agent/tool capability semantics and per-capability execution evidence. | A gateway route can invoke a CHP capability or add CHP correlation/evidence at upstream boundaries. |
 | Event streaming systems | Event/topic/stream | Durable event transport, pub/sub, stream processing. | Capability declaration and governed invocation boundary. | Publish CHP evidence events to Kafka or similar streams for production fan-out. |
 
